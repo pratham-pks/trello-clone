@@ -15,7 +15,7 @@ function TaskCard({ task, reload }) {
 
   const deleteTask = async () => {
     await axios.delete(
-      "http://localhost:5000/api/tasks/" + task._id,
+      process.env.REACT_APP_API + "/api/tasks/" + task._id,
       { headers: { Authorization: token } }
     );
     reload();

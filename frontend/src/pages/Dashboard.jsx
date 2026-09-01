@@ -20,7 +20,7 @@ function Dashboard() {
 
   const loadBoards = async () => {
     const res = await axios.get(
-      "http://localhost:5000/api/boards",
+      process.env.REACT_APP_API + "/api/boards",
       {
         headers: {
           Authorization: token,
@@ -40,7 +40,7 @@ function Dashboard() {
     if (!title) return;
 
     await axios.post(
-      "http://localhost:5000/api/boards",
+      process.env.REACT_APP_API + "/api/boards",
       { title },
       {
         headers: {

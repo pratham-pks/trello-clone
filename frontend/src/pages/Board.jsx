@@ -22,7 +22,7 @@ function Board() {
 
   const loadTasks = async () => {
     const res = await axios.get(
-      "http://localhost:5000/api/tasks/" + id,
+      process.env.REACT_APP_API + "/api/tasks/" + id,
       {
         headers: {
           Authorization: token,
@@ -42,7 +42,7 @@ function Board() {
     if (!title) return;
 
     await axios.post(
-      "http://localhost:5000/api/tasks",
+      process.env.REACT_APP_API + "/api/tasks",
       {
         title,
         boardId: id,
@@ -60,7 +60,7 @@ function Board() {
 
   const updateStatus = async (taskId, status) => {
     await axios.put(
-      "http://localhost:5000/api/tasks/" + taskId,
+      process.env.REACT_APP_API + "/api/tasks/" + taskId,
       {
         status,
       },
